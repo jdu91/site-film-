@@ -4,21 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#090a0c" />
-    <title>NOIR — Cinéma & informations</title>
-    <link rel="preconnect" href="https://image.tmdb.org" />
+    <meta name="description" content="Découvrez des séries anime, regardez leurs bandes-annonces et trouvez où les voir légalement." />
+    <title>KAI — Séries anime</title>
+    <link rel="preconnect" href="https://s4.anilist.co" />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="NOIR, accueil">
-        <span class="brand-mark">N</span>
-        <span>NOIR</span>
+      <a class="brand" href="#" aria-label="KAI, accueil">
+        <span class="brand-mark">K</span>
+        <span>KAI</span>
       </a>
       <nav class="main-nav" aria-label="Navigation principale">
         <a class="active" href="#decouvrir">Découvrir</a>
-        <a href="#films">Films</a>
-        <a href="#nouveautes">Nouveautés</a>
-        <a href="#collections">Collections</a>
+        <a href="#series">Séries</a>
+        <a href="#nouveautes">À suivre</a>
+        <a href="#collections">Genres</a>
       </nav>
       <div class="header-actions">
         <button class="icon-button" id="searchToggle" aria-label="Rechercher" type="button">
@@ -29,26 +31,27 @@
     </header>
 
     <main>
-      <section class="hero" id="decouvrir" aria-label="Film à la une">
+      <section class="hero" id="decouvrir" aria-label="Série anime à la une">
         <div class="hero-backdrop"></div>
         <div class="hero-vignette"></div>
         <div class="hero-content">
-          <p class="eyebrow">À la une</p>
-          <h1>Dune :<br />Deuxième Partie</h1>
+          <p class="eyebrow">Série à la une</p>
+          <h1>Solo<br />Leveling</h1>
           <div class="meta">
-            <span class="match">98% pour vous</span>
+            <span class="match">8.0 / 10</span>
             <span>2024</span>
             <span class="rating">16+</span>
-            <span>2h 46m</span>
+            <span>12 épisodes</span>
           </div>
           <p class="synopsis">
-            Paul Atréides s'unit à Chani et aux Fremen tout en cherchant à prendre
-            sa revanche sur ceux qui ont détruit sa famille.
+            Dans un monde où des portails ouvrent sur des donjons, Jinwoo Sung,
+            chasseur réputé faible, découvre un pouvoir qui lui permet de devenir
+            plus fort après chaque combat.
           </p>
           <div class="hero-actions">
             <button class="primary-button" id="openDetails" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg>
-              Voir les détails
+              Regarder la bande-annonce
             </button>
             <button class="secondary-button" id="saveHero" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -58,45 +61,45 @@
         </div>
       </section>
 
-      <div class="catalog" id="films">
+      <div class="catalog" id="series">
         <div class="catalog-heading">
           <div>
             <p class="section-kicker">Explorez</p>
-            <h2>Films populaires</h2>
+            <h2>Séries populaires</h2>
           </div>
           <div class="filters" role="group" aria-label="Filtres">
             <button class="filter active" type="button" data-filter="Tous">Tous</button>
-            <button class="filter" type="button" data-filter="Science-fiction">Science-fiction</button>
-            <button class="filter" type="button" data-filter="Drame">Drame</button>
             <button class="filter" type="button" data-filter="Action">Action</button>
-            <button class="filter" type="button" data-filter="Animation">Animation</button>
+            <button class="filter" type="button" data-filter="Fantasy">Fantasy</button>
+            <button class="filter" type="button" data-filter="Aventure">Aventure</button>
+            <button class="filter" type="button" data-filter="Drame">Drame</button>
           </div>
         </div>
-        <div class="movie-grid" id="movieGrid"></div>
+        <div class="series-grid" id="seriesGrid"></div>
       </div>
 
       <section class="spotlight" id="nouveautes">
         <div class="spotlight-image"></div>
         <div class="spotlight-copy">
-          <p class="section-kicker">Nouveauté</p>
-          <h2>Le cinéma autrement</h2>
-          <p>Des histoires audacieuses, des mondes nouveaux et les voix qui les portent.</p>
-          <button class="text-button" type="button">Voir les sorties <span>→</span></button>
+          <p class="section-kicker">Voyage fantasy</p>
+          <h2>Frieren : au-delà de la fin du voyage</h2>
+          <p>Une elfe qui a vécu des siècles reprend la route pour comprendre les liens tissés avec ses anciens compagnons.</p>
+          <button class="text-button spotlight-details" type="button" data-series="frieren">Voir la bande-annonce <span>→</span></button>
         </div>
       </section>
 
       <section class="collections" id="collections">
-        <p class="section-kicker">Collections</p>
-        <h2>Sélections de la rédaction</h2>
+        <p class="section-kicker">À explorer</p>
+        <h2>Des mondes à découvrir</h2>
         <div class="collection-row">
           <article class="collection-card card-one">
-            <p>10 films</p><h3>À voir avant<br />la fin de l'année</h3>
+            <p>Action · Aventure</p><h3>Héros hors<br />normes</h3>
           </article>
           <article class="collection-card card-two">
-            <p>14 films</p><h3>Les chefs-d'œuvre<br />de science-fiction</h3>
+            <p>Fantasy · Voyage</p><h3>Au-delà des<br />frontières</h3>
           </article>
           <article class="collection-card card-three">
-            <p>8 films</p><h3>Les grandes<br />épopées</h3>
+            <p>Drame · Émotion</p><h3>Des histoires<br />inoubliables</h3>
           </article>
         </div>
       </section>
@@ -105,23 +108,28 @@
     <div class="search-panel" id="searchPanel" aria-hidden="true">
       <button class="search-close" id="searchClose" type="button" aria-label="Fermer">×</button>
       <div class="search-inner">
-        <label for="searchInput">Rechercher un film</label>
-        <input id="searchInput" type="search" placeholder="Titre, genre, acteur..." autocomplete="off" />
+        <label for="searchInput">Rechercher une série</label>
+        <input id="searchInput" type="search" placeholder="Titre, genre, année..." autocomplete="off" />
         <div class="search-results" id="searchResults"></div>
       </div>
     </div>
 
     <dialog class="details-modal" id="detailsModal">
       <button class="modal-close" id="modalClose" type="button" aria-label="Fermer">×</button>
-      <div class="modal-backdrop"></div>
       <div class="modal-content">
-        <p class="eyebrow">Drame · Science-fiction · Aventure</p>
-        <h2>Dune : Deuxième Partie</h2>
-        <div class="meta">
-          <span class="match">98% pour vous</span><span>2024</span><span class="rating">16+</span><span>2h 46m</span>
+        <div class="trailer-player" id="trailerPlayer">
+          <p>Choisissez une série pour regarder sa bande-annonce.</p>
         </div>
-        <p>Paul Atréides s'unit à Chani et aux Fremen tout en cherchant à prendre sa revanche sur ceux qui ont détruit sa famille. Il doit choisir entre l'amour de sa vie et le destin de l'univers.</p>
-        <div class="modal-details"><span><b>Réalisateur</b> Denis Villeneuve</span><span><b>Avec</b> Timothée Chalamet, Zendaya, Rebecca Ferguson</span></div>
+        <p class="eyebrow" id="modalGenre">Anime</p>
+        <h2 id="modalTitle">Série anime</h2>
+        <div class="meta modal-meta" id="modalMeta"></div>
+        <p id="modalSynopsis"></p>
+        <div class="watch-platforms">
+          <span>Épisodes complets selon disponibilité :</span>
+          <a id="crunchyrollLink" target="_blank" rel="noopener noreferrer">Crunchyroll ↗</a>
+          <a id="netflixLink" target="_blank" rel="noopener noreferrer">Netflix ↗</a>
+          <a id="primeLink" target="_blank" rel="noopener noreferrer">Prime Video ↗</a>
+        </div>
       </div>
     </dialog>
 

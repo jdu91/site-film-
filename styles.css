@@ -3,7 +3,7 @@
   --panel: #111318;
   --soft: #a6a8ad;
   --white: #f6f6f3;
-  --accent: #d84c31;
+  --accent: #b48cff;
 }
 
 * { box-sizing: border-box; }
@@ -98,7 +98,7 @@ button { cursor: pointer; }
 .hero-backdrop {
   position: absolute;
   inset: 0;
-  background: url("https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg") center 26% / cover no-repeat;
+  background: url("https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg") center 34% / cover no-repeat;
   transform: scale(1.01);
 }
 .hero-vignette {
@@ -183,12 +183,12 @@ button { cursor: pointer; }
   font-size: 11px;
 }
 .filter.active { border-color: #e5e5e2; background: #e5e5e2; color: #111; }
-.movie-grid {
+.series-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px 14px;
 }
-.movie-card { min-width: 0; }
+.series-card { min-width: 0; }
 .poster-wrap {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -203,7 +203,7 @@ button { cursor: pointer; }
   object-fit: cover;
   transition: transform .45s ease, filter .35s ease;
 }
-.movie-card:hover img { transform: scale(1.035); filter: brightness(.72); }
+.series-card:hover img { transform: scale(1.035); filter: brightness(.72); }
 .poster-actions {
   position: absolute;
   inset: auto 10px 10px;
@@ -213,7 +213,7 @@ button { cursor: pointer; }
   transform: translateY(6px);
   transition: .25s ease;
 }
-.movie-card:hover .poster-actions { opacity: 1; transform: translateY(0); }
+.series-card:hover .poster-actions { opacity: 1; transform: translateY(0); }
 .poster-actions button {
   width: 36px;
   height: 36px;
@@ -223,7 +223,7 @@ button { cursor: pointer; }
   color: white;
   backdrop-filter: blur(8px);
 }
-.movie-card h3 {
+.series-card h3 {
   margin: 12px 0 5px;
   overflow: hidden;
   font-family: Georgia, serif;
@@ -232,8 +232,8 @@ button { cursor: pointer; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.movie-info { display: flex; gap: 8px; color: #85878b; font-size: 10px; }
-.movie-info .score { color: #72b47d; }
+.series-info { display: flex; gap: 8px; color: #85878b; font-size: 10px; }
+.series-info .score { color: #c4a5ff; }
 
 .spotlight {
   height: 430px;
@@ -246,7 +246,7 @@ button { cursor: pointer; }
 .spotlight-image {
   background:
     linear-gradient(90deg, transparent 70%, #171318),
-    url("https://image.tmdb.org/t/p/original/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg") center 35% / cover;
+    url("https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-ivXNJ23SM1xB.jpg") center 35% / cover;
 }
 .spotlight-copy {
   display: flex;
@@ -284,9 +284,9 @@ button { cursor: pointer; }
 .collection-card p, .collection-card h3 { position: relative; z-index: 1; }
 .collection-card p { margin: 0 0 8px; color: #bbb; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
 .collection-card h3 { margin: 0; font-family: Georgia, serif; font-size: 26px; line-height: 1.05; }
-.card-one { background-image: url("https://image.tmdb.org/t/p/w780/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"); }
-.card-two { background-image: url("https://image.tmdb.org/t/p/w780/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg"); }
-.card-three { background-image: url("https://image.tmdb.org/t/p/w780/srv1Q0nX8hKtVVY1mJxJL5ksc9F.jpg"); }
+.card-one { background-image: url("https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"); }
+.card-two { background-image: url("https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"); }
+.card-three { background-image: url("https://s4.anilist.co/file/anilistcdn/media/anime/banner/101348-pivKKffCAwAY.jpg"); }
 
 .search-panel {
   position: fixed;
@@ -327,40 +327,45 @@ button { cursor: pointer; }
   outline: none;
 }
 .search-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
-.search-result { color: white; text-decoration: none; }
+.search-result { border: 0; background: transparent; color: white; text-align: left; cursor: pointer; }
 .search-result img { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
 .search-result span { display: block; margin-top: 8px; font-size: 12px; }
 
 .details-modal {
   width: min(900px, 90vw);
-  height: 520px;
+  max-height: 92vh;
   border: 0;
   border-radius: 4px;
   padding: 0;
-  overflow: hidden;
+  overflow: auto;
   background: #111;
   color: white;
 }
 .details-modal::backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(6px); }
-.modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(9,10,12,.97) 0%, rgba(9,10,12,.75) 42%, transparent 80%),
-    url("https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg") center / cover;
+.modal-content { position: relative; z-index: 2; padding: 24px 32px 32px; }
+.modal-content h2 { margin: 0 0 14px; font-family: Georgia, serif; font-size: 36px; }
+.modal-content > p { margin: 18px 0; color: #ccc; line-height: 1.6; font-size: 14px; }
+.trailer-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  margin: 0 0 24px;
+  background: #050506;
+  color: #aaa;
 }
-.modal-content { position: relative; z-index: 2; width: 55%; padding: 85px 0 40px 50px; }
-.modal-content h2 { margin: 0 0 16px; font-family: Georgia, serif; font-size: 45px; }
-.modal-content > p { margin: 22px 0; color: #ccc; line-height: 1.6; font-size: 14px; }
-.modal-details { display: flex; flex-direction: column; gap: 8px; color: #aaa; font-size: 11px; }
-.modal-details b { color: white; margin-right: 8px; }
+.trailer-player p { padding: 20px; text-align: center; }
+.trailer-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.watch-platforms { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #999; font-size: 11px; }
+.watch-platforms a { color: #d0baff; text-decoration: none; }
+.watch-platforms a:hover { color: white; text-decoration: underline; }
 .modal-close { z-index: 4; top: 16px; right: 16px; }
 
 @media (max-width: 900px) {
   .topbar { grid-template-columns: 150px 1fr 100px; }
   .main-nav { gap: 18px; }
   .hero-content { width: 65%; }
-  .movie-grid { grid-template-columns: repeat(4, 1fr); }
+  .series-grid { grid-template-columns: repeat(4, 1fr); }
   .spotlight { grid-template-columns: 52% 48%; }
 }
 @media (max-width: 680px) {
@@ -376,7 +381,7 @@ button { cursor: pointer; }
   .catalog-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
   .filters { width: 100%; overflow-x: auto; padding-bottom: 4px; }
   .filter { flex: none; }
-  .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 10px; }
+  .series-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 10px; }
   .poster-actions { opacity: 1; transform: none; }
   .spotlight { height: auto; grid-template-columns: 1fr; margin: 0 20px 70px; }
   .spotlight-image { height: 260px; }
@@ -386,9 +391,7 @@ button { cursor: pointer; }
   .collection-card { height: 210px; }
   .search-results { grid-template-columns: repeat(2, 1fr); }
   .search-inner input { font-size: 28px; }
-  .details-modal { height: 560px; }
-  .modal-backdrop { background: linear-gradient(0deg, rgba(9,10,12,.98) 0%, rgba(9,10,12,.15) 100%), url("https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg") 65% top / cover; }
-  .modal-content { width: 90%; padding: 310px 25px 30px; }
-  .modal-content h2 { font-size: 34px; }
-  .modal-content > p { display: none; }
+  .modal-content { padding: 18px 20px 24px; }
+  .modal-content h2 { padding-right: 34px; font-size: 30px; }
+  .watch-platforms { align-items: flex-start; }
 }
