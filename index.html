@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0c" />
+    <title>NOIR — Cinéma & informations</title>
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NOIR, accueil">
+        <span class="brand-mark">N</span>
+        <span>NOIR</span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="active" href="#decouvrir">Découvrir</a>
+        <a href="#films">Films</a>
+        <a href="#nouveautes">Nouveautés</a>
+        <a href="#collections">Collections</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="searchToggle" aria-label="Rechercher" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+        </button>
+        <button class="profile-button" type="button" aria-label="Profil">JD</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="decouvrir" aria-label="Film à la une">
+        <div class="hero-backdrop"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+          <p class="eyebrow">À la une</p>
+          <h1>Dune :<br />Deuxième Partie</h1>
+          <div class="meta">
+            <span class="match">98% pour vous</span>
+            <span>2024</span>
+            <span class="rating">16+</span>
+            <span>2h 46m</span>
+          </div>
+          <p class="synopsis">
+            Paul Atréides s'unit à Chani et aux Fremen tout en cherchant à prendre
+            sa revanche sur ceux qui ont détruit sa famille.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" id="openDetails" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg>
+              Voir les détails
+            </button>
+            <button class="secondary-button" id="saveHero" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Ma liste
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="catalog" id="films">
+        <div class="catalog-heading">
+          <div>
+            <p class="section-kicker">Explorez</p>
+            <h2>Films populaires</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filtres">
+            <button class="filter active" type="button" data-filter="Tous">Tous</button>
+            <button class="filter" type="button" data-filter="Science-fiction">Science-fiction</button>
+            <button class="filter" type="button" data-filter="Drame">Drame</button>
+            <button class="filter" type="button" data-filter="Action">Action</button>
+            <button class="filter" type="button" data-filter="Animation">Animation</button>
+          </div>
+        </div>
+        <div class="movie-grid" id="movieGrid"></div>
+      </div>
+
+      <section class="spotlight" id="nouveautes">
+        <div class="spotlight-image"></div>
+        <div class="spotlight-copy">
+          <p class="section-kicker">Nouveauté</p>
+          <h2>Le cinéma autrement</h2>
+          <p>Des histoires audacieuses, des mondes nouveaux et les voix qui les portent.</p>
+          <button class="text-button" type="button">Voir les sorties <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="collections" id="collections">
+        <p class="section-kicker">Collections</p>
+        <h2>Sélections de la rédaction</h2>
+        <div class="collection-row">
+          <article class="collection-card card-one">
+            <p>10 films</p><h3>À voir avant<br />la fin de l'année</h3>
+          </article>
+          <article class="collection-card card-two">
+            <p>14 films</p><h3>Les chefs-d'œuvre<br />de science-fiction</h3>
+          </article>
+          <article class="collection-card card-three">
+            <p>8 films</p><h3>Les grandes<br />épopées</h3>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="search-panel" id="searchPanel" aria-hidden="true">
+      <button class="search-close" id="searchClose" type="button" aria-label="Fermer">×</button>
+      <div class="search-inner">
+        <label for="searchInput">Rechercher un film</label>
+        <input id="searchInput" type="search" placeholder="Titre, genre, acteur..." autocomplete="off" />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+
+    <dialog class="details-modal" id="detailsModal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Fermer">×</button>
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <p class="eyebrow">Drame · Science-fiction · Aventure</p>
+        <h2>Dune : Deuxième Partie</h2>
+        <div class="meta">
+          <span class="match">98% pour vous</span><span>2024</span><span class="rating">16+</span><span>2h 46m</span>
+        </div>
+        <p>Paul Atréides s'unit à Chani et aux Fremen tout en cherchant à prendre sa revanche sur ceux qui ont détruit sa famille. Il doit choisir entre l'amour de sa vie et le destin de l'univers.</p>
+        <div class="modal-details"><span><b>Réalisateur</b> Denis Villeneuve</span><span><b>Avec</b> Timothée Chalamet, Zendaya, Rebecca Ferguson</span></div>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
